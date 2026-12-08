@@ -1,0 +1,70 @@
+name: Vydání APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Verze (např. 1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout upstream artwork and Android resources
+        uses: actions/checkout@v4
+        with:
+          repository: bigdevwhale/caregotchi
+          path: upstream
+          ref: main
+
+      - name: Restore upstream artwork resources
+        run: |
+          mkdir -p app/src/main/res
+          cp -R upstream/app/src/main/res/. app/src/main/res/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then V="${{ inputs.version }}"; else V="${GITHUB_REF_NAME#v}"; fi
+          echo "name=$V" >> "$GITHUB_OUTPUT"
+          echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=${{ github.run_number }}" >> "$GITHUB_ENV"
+
+      - name: Build APK and AAB
+        run: gradle testDebugUnitTest assembleRelease bundleRelease --stacktrace
+
+      - name: Prepare release files
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/Tama-CZ.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "dist/Tama-CZ-v${{ steps.version.outputs.name }}.aab"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          name: Tama CZ v${{ steps.version.outputs.name }}
+          generate_release_notes: true
+          files: |
+            dist/*.apk
+            dist/*.aab

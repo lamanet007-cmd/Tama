@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tama</string>
+    <string name="w_eat">Najedl/a jsem se</string>
+    <string name="w_water">Voda</string>
+    <string name="w_pill">Léky</string>
+    <string name="w_sleep">Spánek</string>
+    <string name="w_bad">Není mi dobře</string>
+    <string name="w_desc">Tvůj mazlíček a čtyři rychlá tlačítka</string>
+</resources>
