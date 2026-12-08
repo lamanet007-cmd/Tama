@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         if (BuildConfig.DEMO && BuildConfig.DEMO_LANG.isNotEmpty() && AppCompatDelegate.getApplicationLocales().toLanguageTags() != BuildConfig.DEMO_LANG) {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(BuildConfig.DEMO_LANG)); return }
-        Lang.ru = resources.configuration.locales[0].language == "ru"
+        Lang.ru = resources.configuration.locales[0].language == "ru"\n        Lang.cs = resources.configuration.locales[0].language == "cs"
         if (BuildConfig.DEMO) container.scope.launch { DemoSeed.seedIfEmpty(container) }
         read(intent)
         setContent {
