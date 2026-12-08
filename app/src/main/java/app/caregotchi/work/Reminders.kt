@@ -4,12 +4,15 @@ import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.Manifest
+import android.content.pm.PackageManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import app.caregotchi.MainActivity
 import app.caregotchi.R
 import app.caregotchi.container
@@ -76,7 +79,14 @@ object Reminders {
         val n = NotificationCompat.Builder(ctx, ch).setSmallIcon(R.drawable.ic_stat).setContentTitle(title).setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text)).setAutoCancel(true).setContentIntent(open(ctx, open))
         actions.forEach { (label, p) -> n.addAction(0, label, p) }
-        runCatching { NotificationManagerCompat.from(ctx).notify(id, n.build()) }
+        // Android 13+ requires the runtime notification permission. The settings screen
+        // requests it; receivers must still tolerate it being denied or revoked later.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        val manager = NotificationManagerCompat.from(ctx)
+        if (!manager.areNotificationsEnabled()) return
+        runCatching { manager.notify(id, n.build()) }
     }
 }
 
