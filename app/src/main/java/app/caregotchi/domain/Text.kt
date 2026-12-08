@@ -9,7 +9,7 @@ import kotlin.math.abs
 import kotlin.math.roundToLong
 
 /** The language the app speaks right now (set from the activity's locale). */
-object Lang { @Volatile var ru = false; @Volatile var cs = true }
+object Lang { @Volatile var ru = true; @Volatile var cs = false }
 
 /** How Russian words agree with the user: «благодарен» or «благодарна». */
 object Gender { @Volatile var fem = false }
@@ -443,8 +443,184 @@ private val CZ = mapOf(
     "Written down in the Caregotchi app. This is a diary, not a diagnosis." to "Zaznamenáno v aplikaci Tama. Jde o deník, nikoli diagnózu.",
     "Date       Time    Pressure   Pulse" to "Datum       Čas    Tlak   Tep",
     "Date       Time    Length     Str.  What              Taken / helped" to "Datum       Čas    Délka     Int.  Co se stalo       Léky / úleva"
+) + mapOf(
+    "How did you eat?" to "Jak ses najedl/a?",
+    "You can skip this – the meal is saved." to "Tento krok můžeš přeskočit – jídlo se uloží.",
+    "How wholesome" to "Jak zdravé jídlo bylo",
+    "Vitamins! I can feel myself growing." to "Samé vitamíny! Už cítím, jak rostu.",
+    "Filling and calm." to "Syté a příjemné.",
+    "Yummy! Vegetables next time?" to "Mňam! Příště přidáme zeleninu?",
+    "What was on the plate" to "Co bylo na talíři",
+    "Everything counts: a walk to the shop too." to "Počítá se všechno, i cesta pěšky do obchodu.",
+    "No medicine yet. Add it on the windowsill." to "Zatím tu nejsou žádné léky. Přidej je na parapetu.",
+    "What's wrong?" to "Co tě trápí?",
+    "Something else too?" to "Ještě něco dalšího?",
+    "Take the blanket off" to "Sundat deku",
+    "I'm ill – a blanket day" to "Je mi špatně – den pod dekou",
+    "Needs stand still; the day counts as good." to "Potřeby se pozastaví a den se počítá jako dobrý.",
+    "Today's tasks" to "Dnešní úkoly",
+    "The week's chest" to "Týdenní truhla",
+    "Open the chest" to "Otevřít truhlu",
+    "In the chest" to "V truhle",
+    "Blanket" to "Deka",
+    "Take it" to "Vzít si",
+    "Food today" to "Dnešní jídlo",
+    "Water today" to "Dnešní pití",
+    "Medicine today" to "Dnešní léky",
+    "Moving today" to "Dnešní pohyb",
+    "Mark «Bed» at night and «Up» in the morning." to "Večer označ „Do postele“ a ráno „Vstát“.",
+    "Tap a record to change its time or details." to "Klepnutím na záznam upravíš čas nebo podrobnosti.",
+    "Add something earlier" to "Přidat dřívější záznam",
+    "Open the day in the diary" to "Otevřít den v deníku",
+    "A glass of water" to "Sklenice vody",
+    "Went to bed" to "Šel/šla spát",
+    "Got up" to "Vstal/a",
+    "Hush, I'm here" to "Pššt, jsem tu",
+    "How strong" to "Jak silné",
+    "Where" to "Kde",
+    "Also" to "Také",
+    "Took" to "Užil/a",
+    "Maybe because of" to "Možná kvůli",
+    "It eased" to "Ulevilo se",
+    "Hooray" to "Hurá",
+    "A new egg!" to "Nové vajíčko!",
+    "To the nest" to "Do hnízda",
+    "Hello!" to "Ahoj!",
+    "A new stage!" to "Nová vývojová fáze!",
+    "So big!" to "Už jsem tak velký/á!",
+    "A new badge" to "Nový odznak",
+    "Sew it on" to "Přišít odznak",
+    "Thanks" to "Děkuju",
+    "The first reading" to "První měření",
+    "Systolic" to "Systolický",
+    "Diastolic" to "Diastolický",
+    "Pulse" to "Tep",
+    "The pulse is optional." to "Tep je nepovinný.",
+    "Your own care" to "Tvoje vlastní péče",
+    "Nothing yet – add the first one." to "Zatím tu nic není – přidej první položku.",
+    "Edit the list" to "Upravit seznam",
+    "Caffeine" to "Kofein",
+    "A double or a big mug" to "Dvojité espresso nebo velký hrnek",
+    "No marks this day. That happens." to "Dnes tu nejsou žádné záznamy. To se stává.",
+    "A blanket day – resting and getting well." to "Den pod dekou – odpočíváme a zotavujeme se.",
+    "It was hard, but we held on well." to "Bylo to náročné, ale zvládli jsme to.",
+    "A great day – we did it all!" to "Skvělý den – všechno jsme zvládli!",
+    "A good day. Nearly all done." to "Dobrý den. Téměř vše je splněno.",
+    "A bit little care… We'll catch up tomorrow." to "Dnes jsme o sebe pečovali trochu méně… Zítra to doženeme.",
+    "The day's thread" to "Průběh dne",
+    "Not a single mark." to "Ani jeden záznam.",
+    "+ Add to this day" to "+ Přidat do tohoto dne",
+    "Steady" to "Stabilní",
+    "Walk 30 min" to "Procházka 30 min",
+    "Not marked yet" to "Zatím nezaznamenáno",
+    "Forgot to mark?" to "Zapomněl/a jsi záznam přidat?",
+    "Tap to mark it now." to "Klepnutím ho zaznamenáš teď.",
+    "Tap to add it to that day." to "Klepnutím ho přidáš k danému dni.",
+    "Quilt" to "Přehled",
+    "Detective" to "Detektiv",
+    "Letter" to "Dopis",
+    "Numbers" to "Čísla",
+    "Sounds right" to "To sedí",
+    "Strike out" to "Vyřadit",
+    "In the file ✓" to "Uloženo ✓",
+    "Report for the doctor (PDF)" to "Zpráva pro lékaře (PDF)",
+    "Latest spells" to "Poslední epizody",
+    "None – good." to "Žádné – to je dobře.",
+    "What it was" to "Co se stalo",
+    "When" to "Kdy",
+    "still going" to "stále trvá",
+    "End" to "Konec",
+    "It eased now" to "Nyní se ulevilo",
+    "Strength" to "Intenzita",
+    "Where it hurt" to "Kde to bolelo",
+    "What else" to "Co dalšího",
+    "What you took" to "Co sis vzal/a",
+    "Did it help?" to "Pomohlo to?",
+    "Yes" to "Ano",
+    "A little" to "Trochu",
+    "No" to "Ne",
+    "Note" to "Poznámka",
+    "Anything else worth remembering" to "Ještě něco, co stojí za zapamatování",
+    "Began" to "Začalo",
+    "The last day" to "Poslední den",
+    "No, still going" to "Ne, stále trvá",
+    "Ended yesterday" to "Skončilo včera",
+    "Ended today" to "Skončilo dnes",
+    "This week" to "Tento týden",
+    "This month" to "Tento měsíc",
+    "How you felt" to "Jak ses cítil/a",
+    "Not one bad spell" to "Ani jedna epizoda potíží",
+    "Care" to "Péče",
+    "Water goal" to "Cíl pití",
+    "Meals" to "Jídla",
+    "Scheduled medicine" to "Léky podle rozvrhu",
+    "The month's jars" to "Sklenice za celý měsíc",
+    "How full an average day was" to "Jak naplněný byl průměrný den",
+    "Today on the line" to "Dnešní průběh",
+    "The first letter comes on Sunday" to "První dopis přijde v neděli",
+    "New letter" to "Nový dopis",
+    "tap to open" to "klepnutím otevřeš",
+    "Report for the doctor" to "Zpráva pro lékaře",
+    "Summary" to "Souhrn",
+    "No spells written down." to "Nejsou zaznamenány žádné epizody potíží.",
+    "Spells" to "Epizody potíží",
+    "Written down in the Caregotchi app. This is a diary, not a diagnosis." to "Zaznamenáno v aplikaci Tama. Jde o deník, nikoli diagnózu."
 )
-fun tr(ru: String, en: String) = if (Lang.cs) g(CZ[en] ?: en) else if (Lang.ru) g(ru) else en
+private val CS_NOUNS = mapOf(
+    "pill" to listOf("tableta", "tablety", "tablet"),
+    "day" to listOf("den", "dny", "dní"),
+    "spell" to listOf("epizoda", "epizody", "epizod"),
+    "meal" to listOf("jídlo", "jídla", "jídel"),
+    "glass" to listOf("sklenice", "sklenice", "sklenic"),
+    "leaf" to listOf("lístek", "lístky", "lístků"),
+    "badge" to listOf("odznak", "odznaky", "odznaků"),
+    "pet" to listOf("mazlíček", "mazlíčci", "mazlíčků"),
+    "minute" to listOf("minuta", "minuty", "minut"),
+    "hour" to listOf("hodina", "hodiny", "hodin"),
+    "reading" to listOf("měření", "měření", "měření"),
+    "attack" to listOf("záchvat", "záchvaty", "záchvatů"),
+    "egg" to listOf("vajíčko", "vajíčka", "vajíček"),
+    "quest" to listOf("úkol", "úkoly", "úkolů"),
+    "week" to listOf("týden", "týdny", "týdnů"),
+    "month" to listOf("měsíc", "měsíce", "měsíců"),
+    "dose" to listOf("dávka", "dávky", "dávek")
+)
+private fun csPlural(n: Int, forms: List<String>): String {
+    val a = kotlin.math.abs(n) % 100
+    val b = a % 10
+    val i = when { a in 11..14 -> 2; b == 1 -> 0; b in 2..4 -> 1; else -> 2 }
+    return forms[i]
+}
+private fun czech(en: String): String {
+    CZ[en]?.let { return it }
+    Regex("""^(\\d+) gl\\.$""").matchEntire(en)?.let {
+        val n = it.groupValues[1].toInt()
+        return "$n " + csPlural(n, listOf("sklenice", "sklenice", "sklenic"))
+    }
+    Regex("""^Task done: (.*) · \\+(\\d+)$""").matchEntire(en)?.let {
+        return "Úkol splněn: ${it.groupValues[1]} · +${it.groupValues[2]}"
+    }
+    Regex("""^Level (\\d+)!$""").matchEntire(en)?.let { return "Úroveň ${it.groupValues[1]}!" }
+    Regex("""^(\\d+) days in a row · (\\d+) leaves$""").matchEntire(en)?.let {
+        val days = it.groupValues[1].toInt(); val leaves = it.groupValues[2].toInt()
+        return "$days ${csPlural(days, listOf("den", "dny", "dní"))} v řadě · $leaves ${csPlural(leaves, listOf("lístek", "lístky", "lístků"))}"
+    }
+    Regex("""^Time for «(.+)»\\. I'm waiting for my berry!$""").matchEntire(en)?.let {
+        return "Je čas na „${it.groupValues[1]}“. Čekám na svou bobulku!"
+    }
+    Regex("""^The pressure is falling (.+) hPa\\. Keep a pill close\\.$""").matchEntire(en)?.let {
+        return "Atmosférický tlak klesá o ${it.groupValues[1]} hPa. Měj své léky po ruce."
+    }
+    Regex("""^(\\d+) mg of caffeine today – that's plenty\\. Some water\\?$""").matchEntire(en)?.let {
+        return "Dnes už máš ${it.groupValues[1]} mg kofeinu – to je dost. Nedáš si vodu?"
+    }
+    Regex("""^Awake (.+), asleep (.+)$""").matchEntire(en)?.let {
+        return "Vzhůru ${it.groupValues[1]}, spánek ${it.groupValues[2]}"
+    }
+    return en
+}
+
+fun tr(ru: String, en: String) = if (Lang.cs) g(czech(en)) else if (Lang.ru) g(ru) else en
 
 fun plural(n: Long, one: String, few: String, many: String): String {
     val a = abs(n) % 100; val b = a % 10
@@ -470,7 +646,7 @@ fun cycleText(m: app.caregotchi.data.Med): String = m.patternList().joinToString
 
 /** «3 тренировки» / «3 workouts». */
 fun count(n: Int, ru1: String, ru2: String, ru5: String, en1: String, enN: String) =
-    if (Lang.cs) "${fmt(n.toLong())} ${when { n == 1 -> (CZ[en1] ?: en1); n in 2..4 -> (CZ[enN] ?: enN); else -> (CZ[enN] ?: enN) }}" else if (Lang.ru) "${fmt(n.toLong())} ${plural(n.toLong(), ru1, ru2, ru5)}" else "${fmt(n.toLong())} ${if (n == 1) en1 else enN}"
+    if (Lang.cs) "${fmt(n.toLong())} ${CS_NOUNS[en1]?.let { csPlural(n, it) } ?: (CZ[if (n == 1) en1 else enN] ?: if (n == 1) en1 else enN)}" else if (Lang.ru) "${fmt(n.toLong())} ${plural(n.toLong(), ru1, ru2, ru5)}" else "${fmt(n.toLong())} ${if (n == 1) en1 else enN}"
 
 /** 12 345 with a thin space in Russian, 12,345 in English. */
 fun fmt(n: Long): String {

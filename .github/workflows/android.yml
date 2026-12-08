@@ -28,12 +28,13 @@ jobs:
         with:
           repository: bigdevwhale/caregotchi
           path: upstream
-          ref: main
+          ref: 164123923f3b7383e1313386f910ad73db1eaaa2
 
       - name: Restore upstream artwork resources
         run: |
           mkdir -p app/src/main/res
           cp -R upstream/app/src/main/res/. app/src/main/res/
+          rm -rf app/src/main/res/values-ru
 
       - uses: actions/setup-java@v4
         with:
