@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Caregotchi"
+rootProject.name = "Tama"
 include(":app")

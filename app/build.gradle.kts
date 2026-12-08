@@ -19,7 +19,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.caregotchi"
+        applicationId = "cz.tama.app"
         minSdk = 28
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
