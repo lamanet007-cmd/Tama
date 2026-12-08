@@ -138,7 +138,7 @@ fun Onboarding() {
                 Stepper(tr("Отбой", "Bedtime"), hhmm(bed), { bed = (bed - 30 + 1440) % 1440 }, { bed = (bed + 30) % 1440 })
                 Stepper(tr("Вода в день", "Water a day"), tr("$water ст.", "$water gl."), { water = (water - 1).coerceAtLeast(2) }, { water = (water + 1).coerceAtMost(14) })
                 Stepper(tr("Движение в день", "Moving a day"), tr("$move мин", "$move min"), { move = (move - 10).coerceAtLeast(10) }, { move = (move + 10).coerceAtMost(180) })
-                if (Lang.ru) Toggle("Пишу о себе в женском роде", "«Поела», «приняла»", fem) { fem = it; Gender.fem = it }
+                if (Lang.ru || Lang.cs) Toggle("Píšu o sobě v ženském rodě", "Například „jedla jsem“, „vzala jsem si lék“", fem) { fem = it; Gender.fem = it }
                 Btn(tr("Поселиться в дупле", "Move into the hollow"), Modifier.fillMaxWidth().padding(top = 18.dp), icon = "icon_home") {
                     scope.launch {
                         meds.forEach { c.saveMed(it) }

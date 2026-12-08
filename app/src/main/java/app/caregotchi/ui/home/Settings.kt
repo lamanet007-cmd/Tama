@@ -243,7 +243,7 @@ private fun Section(id: String, d: Data, nav: Nav, back: () -> Unit) {
                 Text(tr("Язык", "Language"), style = T.h3, modifier = Modifier.padding(top = 18.dp))
                 val cur = currentLanguage()
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("" to tr("Как в системе", "System"), "ru" to "Русский", "en" to "English").forEach { (t, l) ->
+                    listOf("cs" to "Čeština").forEach { (t, l) ->
                         Box(Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(if (cur == t) C.acc else C.card2).clickable { setLanguage(t) }.padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
                             Text(l, style = T.smallB.copy(color = if (cur == t) C.accInk else C.ink))
                         }
