@@ -25,7 +25,6 @@ jobs:
         with:
           repository: bigdevwhale/caregotchi
           path: upstream
-          ref: 058098071a0ad00a96c243611ddbda66b13f1673
 
       - name: Restore upstream artwork resources
         run: |
