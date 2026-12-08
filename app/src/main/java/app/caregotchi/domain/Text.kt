@@ -593,25 +593,25 @@ private fun csPlural(n: Int, forms: List<String>): String {
 }
 private fun czech(en: String): String {
     CZ[en]?.let { return it }
-    Regex("""^(\\d+) gl\\.$""").matchEntire(en)?.let {
+    Regex("""^(\d+) gl\.$""").matchEntire(en)?.let {
         val n = it.groupValues[1].toInt()
         return "$n " + csPlural(n, listOf("sklenice", "sklenice", "sklenic"))
     }
-    Regex("""^Task done: (.*) · \\+(\\d+)$""").matchEntire(en)?.let {
+    Regex("""^Task done: (.*) · \+(\d+)$""").matchEntire(en)?.let {
         return "Úkol splněn: ${it.groupValues[1]} · +${it.groupValues[2]}"
     }
-    Regex("""^Level (\\d+)!$""").matchEntire(en)?.let { return "Úroveň ${it.groupValues[1]}!" }
-    Regex("""^(\\d+) days in a row · (\\d+) leaves$""").matchEntire(en)?.let {
+    Regex("""^Level (\d+)!$""").matchEntire(en)?.let { return "Úroveň ${it.groupValues[1]}!" }
+    Regex("""^(\d+) days in a row · (\d+) leaves$""").matchEntire(en)?.let {
         val days = it.groupValues[1].toInt(); val leaves = it.groupValues[2].toInt()
         return "$days ${csPlural(days, listOf("den", "dny", "dní"))} v řadě · $leaves ${csPlural(leaves, listOf("lístek", "lístky", "lístků"))}"
     }
-    Regex("""^Time for «(.+)»\\. I'm waiting for my berry!$""").matchEntire(en)?.let {
+    Regex("""^Time for «(.+)»\. I'm waiting for my berry!$""").matchEntire(en)?.let {
         return "Je čas na „${it.groupValues[1]}“. Čekám na svou bobulku!"
     }
-    Regex("""^The pressure is falling (.+) hPa\\. Keep a pill close\\.$""").matchEntire(en)?.let {
+    Regex("""^The pressure is falling (.+) hPa\. Keep a pill close\.$""").matchEntire(en)?.let {
         return "Atmosférický tlak klesá o ${it.groupValues[1]} hPa. Měj své léky po ruce."
     }
-    Regex("""^(\\d+) mg of caffeine today – that's plenty\\. Some water\\?$""").matchEntire(en)?.let {
+    Regex("""^(\d+) mg of caffeine today – that's plenty\. Some water\?$""").matchEntire(en)?.let {
         return "Dnes už máš ${it.groupValues[1]} mg kofeinu – to je dost. Nedáš si vodu?"
     }
     Regex("""^Awake (.+), asleep (.+)$""").matchEntire(en)?.let {
