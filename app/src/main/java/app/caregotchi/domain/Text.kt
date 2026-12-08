@@ -108,7 +108,7 @@ fun relDay(day: Long): String = when (today() - day) { 0L -> tr("сегодня"
 fun monthName(m: Int, nominative: Boolean = true): String =
     if (Lang.cs) MONTHS_CS[m - 1] else if (Lang.ru) (if (nominative) MONTHS_RU else MONTHS_RU_GEN)[m - 1] else MONTHS_EN[m - 1]
 fun monthShort(m: Int): String = if (Lang.cs) MONTHS_CS_SHORT[m - 1] else if (Lang.ru) MONTHS_RU_SHORT[m - 1] else MONTHS_EN[m - 1].take(3)
-fun dayShort(i: Int): String = if (Lang.ru) listOf("пн", "вт", "ср", "чт", "пт", "сб", "вс")[i] else listOf("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")[i]
+fun dayShort(i: Int): String = if (Lang.cs || Lang.ru) listOf("po", "út", "st", "čt", "pá", "so", "ne")[i] else listOf("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")[i]
 
 private val MONTHS_RU = listOf("январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь")
 private val MONTHS_RU_GEN = listOf("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря")
